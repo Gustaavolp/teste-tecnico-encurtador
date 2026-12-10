@@ -1,0 +1,58 @@
+// Modelo de dados do encurtador de URLs.
+// Alterou este arquivo? Gere uma nova migration (ver README > "Banco de dados").
+
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  name         String   @db.VarChar(100)
+  email        String   @unique @db.VarChar(255)
+  passwordHash String   @map("password_hash") @db.VarChar(255)
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  links Link[]
+
+  @@map("users")
+}
+
+model Link {
+  id          Int       @id @default(autoincrement())
+  // Código curto único (gerado ou personalizado): http://localhost:8080/<code>
+  code        String    @unique @db.VarChar(32)
+  originalUrl String    @map("original_url") @db.VarChar(2048)
+  // Link desativado pelo dono continua salvo, mas não redireciona
+  isActive    Boolean   @default(true) @map("is_active")
+  // Opcional: após essa data o link responde 410
+  expiresAt   DateTime? @map("expires_at")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  userId Int  @map("user_id")
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  clicks Click[]
+
+  @@index([userId])
+  @@map("links")
+}
+
+model Click {
+  id        Int      @id @default(autoincrement())
+  clickedAt DateTime @default(now()) @map("clicked_at")
+  userAgent String?  @map("user_agent") @db.VarChar(512)
+  referer   String?  @db.VarChar(2048)
+
+  linkId Int  @map("link_id")
+  link   Link @relation(fields: [linkId], references: [id], onDelete: Cascade)
+
+  @@index([linkId, clickedAt])
+  @@map("clicks")
+}
