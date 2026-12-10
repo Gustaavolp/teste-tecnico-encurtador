@@ -64,7 +64,7 @@ Rotas marcadas com 🔒 exigem o header `Authorization: Bearer <token>` (token r
 
 Regras: nome 2–100 caracteres; e-mail válido (normalizado para minúsculas); senha ≥ 6 caracteres.
 
-## Links 🔒
+## Links 🔒 ✅ implementado
 
 | Método | Rota | Corpo / Query | Respostas |
 |---|---|---|---|

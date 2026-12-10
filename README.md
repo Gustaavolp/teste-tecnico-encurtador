@@ -5,7 +5,7 @@
 ## 👥 Integrantes
 
 - **Gustavo Liebl Pereira** — [@Gustaavolp](https://github.com/Gustaavolp)
-- **Matheus Pereira**
+- **Matheus Pereira** — [@Matheus-Pereira-Silva](https://github.com/Matheus-Pereira-Silva)
 - **Paulo Weinberg**
 
 **Proposta escolhida:** 3 — Encurtador de URLs com estatísticas
@@ -188,5 +188,7 @@ docker compose exec backend npm test
 | Modelagem do banco, migrations e seed | Gustavo Liebl Pereira | `feature/infra-base` |
 | Base da API: erros padronizados, validação, autenticação JWT + testes | Gustavo Liebl Pereira | `feature/infra-base` |
 | Base do frontend (login, cadastro, rota protegida, cliente da API) | Gustavo Liebl Pereira | `feature/infra-base` |
+| API de links: CRUD, validações (URL http/https, código único/reservado, expiração), estatísticas por dia/referer e rate limit + testes | Matheus Pereira | `feature/links-api` |
+| Redirecionamento `GET /:code` (302/404/410), registro de cliques (user-agent, referer) + testes | Matheus Pereira | `feature/redirect-cliques` |
 
 Fluxo de trabalho: nenhuma alteração direta na `main`; cada tarefa em uma branch → Pull Request → revisão de outro integrante → merge. Tarefas acompanhadas nas Issues do GitHub.
