@@ -1,0 +1,8 @@
+# Garante finais de linha LF em todos os arquivos de texto (evita quebrar
+# scripts/arquivos usados dentro dos containers Linux quando clonado no Windows)
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.ico binary
+*.pdf binary
